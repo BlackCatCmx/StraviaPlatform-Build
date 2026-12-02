@@ -76,10 +76,21 @@ jobs:
               print(f"\nVersion: {outputs['version']} · linux/amd64 · bundled plugins: base, antigravity", file=summary)
           PY
 
-      - name: Install native build requirements
+      - name: Check the runner's native build tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends cmake libclang-dev pkg-config lld
+          cmake --version
+          clang --version
+          pkg-config --version
+          python3 - <<'PY'
+          import ctypes
+          import ctypes.util
+
+          library = ctypes.util.find_library("clang-18")
+          if not library:
+              raise SystemExit("The Ubuntu runner is missing libclang-18")
+          ctypes.CDLL(library)
+          print(f"libclang: {library}")
+          PY
           df -h /
 
       - name: Install the upstream Rust toolchain
