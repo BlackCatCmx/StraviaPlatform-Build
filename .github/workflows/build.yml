@@ -113,6 +113,7 @@ jobs:
           key: cargo-amd64-${{ steps.source.outputs.rust }}-${{ hashFiles('upstream/Cargo.lock', 'scripts/build.sh') }}-${{ github.run_id }}
           restore-keys: |
             cargo-amd64-${{ steps.source.outputs.rust }}-${{ hashFiles('upstream/Cargo.lock', 'scripts/build.sh') }}-
+            cargo-amd64-${{ steps.source.outputs.rust }}-
 
       - name: Build the server and selected plugins from source
         run: bash scripts/build.sh
